@@ -61,14 +61,14 @@ Route::middleware('auth')->group(function () {
         ->name('technician.dashboard');
 
     // Show order details
-    Route::get('/technician/order/{booking}', [TechnicianWebController::class, 'show'])
-        ->name('technician.order.show');
+    Route::get('/technician/booking/{booking}', [TechnicianWebController::class, 'show'])
+        ->name('technician.booking.show');
 
     // Accept booking
-    Route::post('/technician/order/{booking}/accept', [TechnicianWebController::class, 'accept'])
-        ->name('technician.order.accept');
+    Route::post('/technician/booking/{booking}/accept', [TechnicianWebController::class, 'accept'])
+        ->name('technician.booking.accept');
 
     // Reject booking
-    Route::post('/technician/order/{booking}/reject', [TechnicianWebController::class, 'reject'])
-        ->name('technician.order.reject');
+    Route::post('/technician/booking/{booking}/reject', [TechnicianWebController::class, 'reject'])
+        ->name('technician.booking.reject');
 });

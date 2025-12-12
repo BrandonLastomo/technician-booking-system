@@ -11,11 +11,11 @@ class TechnicianWebController extends Controller
     // ======= TECHNICIAN DASHBOARD =======
     public function dashboard()
     {
-        $orders = Booking::where('technician_id', Auth::id())
+        $bookings = Booking::where('technician_id', Auth::id())
                          ->orderBy('created_at', 'desc')
                          ->get();
 
-        return view('technician.dashboard', compact('orders'));
+        return view('technician.dashboard', compact('bookings'));
     }
 
     // ======= SHOW ORDER =======
@@ -25,7 +25,7 @@ class TechnicianWebController extends Controller
             abort(403);
         }
 
-        return view('technician.order_show', compact('booking'));
+        return view('technician.booking_show', compact('booking'));
     }
 
     // ======= ACCEPT ORDER =======

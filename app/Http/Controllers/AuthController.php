@@ -27,7 +27,11 @@ class AuthController extends Controller
             return back()->withErrors(['email' => 'Invalid login credentials']);
         }
 
-        return redirect()->intended('/');
+        if (Auth::role() == 'user') {
+            return redirect()->intended('/');
+        } else {
+            return redirect()->intended('/technician/dashboard');
+        }
     }
 
     // ======= SHOW REGISTER FORM =======
